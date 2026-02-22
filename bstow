@@ -474,7 +474,7 @@ function stow::link_tree {
     fi
 
     if ${STOW_DOTFILES}; then
-      rear -r item < <(stow::transform_dotfile "${pkg_child}")
+      read -r item < <(stow::transform_dotfile "${pkg_child}")
       read -r target_child < <(stow::path_join "${target_root}" "${item}")
     fi
 
@@ -507,7 +507,7 @@ function stow::remove_package_tree {
     fi
 
     if ${STOW_DOTFILES}; then
-      rear -r item < <(stow::transform_dotfile "${pkg_child}")
+      read -r item < <(stow::transform_dotfile "${pkg_child}")
       read -r target_child < <(stow::path_join "${target_root}" "${item}")
     fi
 
